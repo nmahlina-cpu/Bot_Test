@@ -4,14 +4,18 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # ====== НАСТРОЙКИ БОТА ======
-BOT_TOKEN = os.getenv('BOT_TOKEN', '')
+BOT_TOKEN = os.getenv('BOT_TOKEN', '').strip().strip('"').strip("'")
 TELEGRAM_PROXY = os.getenv('TELEGRAM_PROXY', '').strip()
 
 # Канал для проверки подписки (без @)
 CHANNEL_USERNAME = 'darina_v_smisle'
 
 # Администратор бота (Telegram user_id)
-ADMIN_ID = int(os.getenv('ADMIN_ID', '0'))
+_admin_raw = os.getenv('ADMIN_ID', '0').strip()
+try:
+    ADMIN_ID = int(_admin_raw) if _admin_raw else 0
+except ValueError:
+    ADMIN_ID = 0
 
 # Имя админа для перенаправления
 ADMIN_CONTACT = '@Dana_lavanda'
