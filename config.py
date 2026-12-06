@@ -4,16 +4,24 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # ====== НАСТРОЙКИ БОТА ======
-BOT_TOKEN = os.getenv('BOT_TOKEN', '').strip().strip('"').strip("'")
-TELEGRAM_PROXY = os.getenv('TELEGRAM_PROXY', '').strip()
+def _env(*names: str, default: str = '') -> str:
+    for name in names:
+        value = os.getenv(name)
+        if value is not None and value.strip():
+            return value.strip().strip('"').strip("'")
+    return default
+
+
+BOT_TOKEN = _env('BOT_TOKEN', 'TOKEN', 'TELEGRAM_TOKEN', 'TELEGRAM_BOT_TOKEN', 'TG_BOT_TOKEN')
+TELEGRAM_PROXY = _env('TELEGRAM_PROXY', 'PROXY_URL', 'HTTPS_PROXY')
 
 # Канал для проверки подписки (без @)
-CHANNEL_USERNAME = 'darina_v_smisle'
+CHANNEL_USERNAME = _env('CHANNEL_USERNAME', default='darina_v_smisle')
 
 # Администратор бота (Telegram user_id)
-_admin_raw = os.getenv('ADMIN_ID', '0').strip()
+_admin_raw = _env('ADMIN_ID', 'TG_ADMIN_ID', 'TELEGRAM_ADMIN_ID', default='0')
 try:
-    ADMIN_ID = int(_admin_raw) if _admin_raw else 0
+    ADMIN_ID = int(_admin_raw)
 except ValueError:
     ADMIN_ID = 0
 
