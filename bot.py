@@ -88,6 +88,9 @@ PODCAST_TITLES = {
 class Database:
     def __init__(self, db_path: str = DB_PATH):
         self.db_path = db_path
+        db_dir = os.path.dirname(self.db_path)
+        if db_dir:
+            os.makedirs(db_dir, exist_ok=True)
         self.init_db()
 
     def _connect(self):

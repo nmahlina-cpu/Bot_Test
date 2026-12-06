@@ -17,7 +17,9 @@ ADMIN_ID = int(os.getenv('ADMIN_ID', '0'))
 ADMIN_CONTACT = '@Dana_lavanda'
 
 # База данных
-DB_PATH = 'darina_bot.db'
+_DATA_DIR = os.getenv('DATA_DIR', '/app/data')
+_DEFAULT_DB = os.path.join(_DATA_DIR, 'darina_bot.db') if os.path.isdir(_DATA_DIR) else 'darina_bot.db'
+DB_PATH = os.getenv('DB_PATH', _DEFAULT_DB)
 
 # ====== ВИДЕО (file_id или URL) ======
 # Заполните после загрузки видео в Telegram (отправьте видео боту и получите file_id)
