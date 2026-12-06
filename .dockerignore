@@ -1,0 +1,15 @@
+.git
+.gitignore
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+!.env.example
+*.db
+*.log
+bot-*.log
+.venv/
+venv/
+.DS_Store

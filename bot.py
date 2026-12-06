@@ -894,6 +894,8 @@ async def error_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 # ============ ЗАПУСК ============
 def main():
     """Запуск бота."""
+    if not BOT_TOKEN:
+        raise RuntimeError('BOT_TOKEN не задан. Укажите переменную окружения BOT_TOKEN.')
     request = HTTPXRequest(
         proxy=TELEGRAM_PROXY or None,
         connect_timeout=15.0,
